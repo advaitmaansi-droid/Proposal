@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💙</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(to bottom, #e6f2ff, #ffffff);
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+h1 { color: #3366ff; }
+p { font-size: 18px; color: #444; }
+
+img {
+  width: 100%;
+  border-radius: 15px;
+  margin: 12px 0;
+}
+
+.propose {
+  font-size: 22px;
+  color: #0047ff;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+button {
+  background: #3366ff;
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  font-size: 20px;
+  border-radius: 40px;
+  cursor: pointer;
+}
+
+button:hover { background: #0033cc; }
+
+/* Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 22px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  top: -10px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Paw */
+.paw {
+  position: fixed;
+  font-size: 28px;
+  animation: pawUp 2s ease-out forwards;
+}
+
+@keyframes pawUp {
+  to { transform: translateY(-120px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background music -->
+<audio id="bgm" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="container">
+  <div class="card">
+
+    <h1>Hey 💙 HIS NAME 💙</h1>
+
+    <img src="https://placekitten.com/400/300">
+    <img src="https://placekitten.com/401/300">
+    <img src="https://placekitten.com/402/300">
+
+    <p>
+      Jaise yeh billiyan cute aur loyal hoti hain 🐱<br>
+      waise hi tum meri life ke sabse special person ho 💙
+    </p>
+
+    <p>
+      Main har din tumhare saath thoda aur smile karna chahti hoon ✨
+    </p>
+
+    <div class="propose">
+      Will you be mine? 💍💙
+    </div>
+
+    <button onclick="celebrate()">YES 🐾</button>
+
+    <p style="margin-top:15px;">
+      — From <b>YOUR NAME</b>
+    </p>
+
+  </div>
+</div>
+
+<script>
+// Hearts
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}, 400);
+
+// Celebrate
+function celebrate() {
+  document.getElementById("bgm").play();
+
+  for (let i=0;i<80;i++) {
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=["#ff4d4d","#4d79ff","#4dff88","#ffd24d"][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+
+  for (let i=0;i<10;i++) {
+    const p=document.createElement("div");
+    p.className="paw";
+    p.innerHTML="🐾";
+    p.style.left=Math.random()*100+"vw";
+    p.style.bottom="0px";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),2000);
+  }
+
+  setTimeout(()=>alert("He said YES 💙🐱🎉"),600);
+}
+</script>
+
+</body>
+</html>
